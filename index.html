@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LinkedIn Search Demo</title>
+</head>
+<body>
+  <h2>LinkedIn Profile Search</h2>
+  <input type="text" id="query" placeholder="Type your search, e.g. Embedded Engineers in Pakistan" style="width:400px;">
+  <button onclick="runSearch()">Search</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    async function runSearch() {
+      const query = document.getElementById('query').value;
+      const response = await fetch("https://onboarding.emumba.com/webhook/linkedin-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query })
+      });
+
+      const data = await response.json();
+      document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
+
